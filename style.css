@@ -56,7 +56,7 @@ a {
 
 .hero-text p {
     color: rgb(197, 197, 197);
-    font-size: clamp(1rem, 2.2vw, 1.25 rem);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
     max-width: 600px;
     margin: 0 auto;
     z-index: 1;
@@ -143,8 +143,28 @@ a {
     padding: 60px 80px;
     min-height: 100%;
     display: flex;
+    align-items: flex-start;
     flex-direction: column;
     justify-content: center;
+}
+
+button {
+    background: white;
+    color: black;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border: 2px solid white;
+    border-radius: 10px;
+    cursor: pointer;
+    width: fit-content;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+button:hover {
+    background: transparent;
+    color: white;
 }
 
 .team-members {
@@ -340,7 +360,7 @@ a {
         transform: translateY(0);
     }
 
-    .games, .contact, .animations, .news, .team {
+    .games, .contact, .animation, .news, .team {
         padding: 24px 20px;
     }
 
