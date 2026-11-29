@@ -99,7 +99,7 @@ a {
 }
 
 .sections-track {
-    height: 500vh;
+    height: 600vh;
     position: relative;
     z-index: 2;
     background: black;
@@ -134,8 +134,27 @@ a {
     padding: 60px 80px;
 }
 
-.games, .contact, .animation, .news {
+.games, .contact, .animation, .news, .team {
     padding: 80px;
+}
+
+.team-members {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    max-width: 800px;
+}
+
+.team-mem {
+    flex: 1;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 22px 26px;
+}
+
+.team-mem h1 {
+    font-size: 24px;
+    margin-top: 0;
 }
 
 .news-container {
