@@ -21,16 +21,52 @@
                 <a href="https://photon.dino.icu/#contact">Contact</a>
             </nav>
         </header>
-        <h1>Photon Store</h1>
-        <p>Explore some games made by us</p>
-        <div class="main">
-            <div class="filter">
-                <input type="search" class="searchbox">
-                <button id="search">Search</button>
+        <main class="store-page">
+            <div class="store-header">
+                <h1>Photon Store</h1>
+                <p>Explore games crafted by Photon Studios.</p>
             </div>
-            <div class="games-container">
-                <p>We have just started this studio... So in the meantime you can check on what we are making!</p>
+            <div class="store-controls">
+                <div class="filter">
+                    <input type="search" class="searchbox" id="storeSearch" placeholder="Search by keyword">
+                    <button id="search">Search</button>
+                </div>
+                <div class="category-tabs" role="tablist" aria-label="Filter by category">
+                    <button class="cat-btn active" data-category="all">All</button>
+                    <button class="cat-btn" data-category="horror">Horror</button>
+                    <button class="cat-btn" data-category="simulation">Simulation</button>
+                    <button class="cat-btn" data-category="others">Others</button>
+                </div>
             </div>
-        </div>
+            <div class="games-container" id="storeGrid">
+                <article class="store-card" data-category="horror" data-tags="desk pet horror">
+                    <div class="card-top">
+                        <span class="badge badge-dev">In Development</span>
+                        <span class="card-price">Free</span>
+                    </div>
+                    <h2>DeskPet</h2>
+                    <p>I am just a powerless pet... or am I?</p>
+                    <div class="card-meta">
+                        <span>Horror</span>
+                    </div>
+                    <a href="#" target="_blank" class="card-btn">Visit Site</a>
+                </article>
+                <article class="store-card" data-category="simulation" data-tags="kryptonos os simulation linux web sandbox">
+                    <div class="card-top">
+                        <span class="badge badge-live">Web-Game</span>
+                        <span class="card-price">Free</span>
+                    </div>
+                    <h2>Krypton OS</h2>
+                    <p>A WebOS with a powerful terminal and (half) working web browser and functional storage! Play it, or destroy it, your choice</p>
+                    <div class="card-meta">
+                        <span>WebOS</span>
+                        <span>Simulation</span>
+                    </div>
+                    <a href="https://krypton-os.web.app" target="_blank" class="card-btn">Play it!</a>
+                </article>
+            </div>
+            <p class="empty-state" id="emptyState" hidden>No releases match that search or filter yet...</p>
+        </main>
+        <script src="store.js"></script>
     </body>
 </html>
