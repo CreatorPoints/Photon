@@ -48,14 +48,17 @@ a {
 }
 
 .hero-text h1 {
-    font-size: 100px;
-    margin-bottom: 0px;
+    font-size: clamp(2.6rem, 8vw, 6.25rem);
+    line-height: 1.05;
+    margin-bottom: 12px;
     z-index: 1;
 }
 
 .hero-text p {
     color: rgb(197, 197, 197);
-    font-size: 20px;
+    font-size: clamp(1rem, 2.2vw, 1.25 rem);
+    max-width: 600px;
+    margin: 0 auto;
     z-index: 1;
 }
 
@@ -118,6 +121,7 @@ a {
     inset: 0;
     opacity: 0;
     pointer-events: none;
+    overflow-y: auto;
     will-change: transform, filter, opacity;
 }
 
@@ -132,10 +136,15 @@ a {
     justify-content: space-between;
     gap: 40px;
     padding: 60px 80px;
+    min-height: 100%;
 }
 
 .games, .contact, .animation, .news, .team {
-    padding: 80px;
+    padding: 60px 80px;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .team-members {
@@ -183,10 +192,10 @@ a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    padding: 16px 40px;
+    gap: 16px;
+    padding: 14px 40px;
     background: black;
-    border-bottom: 1px solid;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .topbar h1 {
@@ -207,7 +216,7 @@ a {
 .navbar {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
     margin-left: auto;
 }
 
@@ -279,6 +288,76 @@ a {
 }
 
 @media (max-width: 768px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 20px;
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 1.35rem;
+    }
+
+    .navbar {
+        margin-left: 0;
+        width: 100%;
+        gap: 16px;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        font-size: 0.9rem;
+    }
+
+    .sections-stage {
+        top: 86px;
+        height: calc(100vh - 86px);
+    }
+
+    .aboutus {
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 20px;
+        gap: 20px;
+    }
+
+    .aboutus img {
+        max-width: 100%;
+        max-height: 220px;
+        object-fit: cover;
+        transform: translateY(40px);
+    }
+
+    .aboutus.show img {
+        transform: translateY(0);
+    }
+
+    .games, .contact, .animations, .news, .team {
+        padding: 24px 20px;
+    }
+
+    .team-members {
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 16px;
+    }
+
+    .team-mem, .nblock, .abtus-text {
+        padding: 16px 18px;
+    }
+
+    .team-mem h1, .nblock h1 {
+        font-size: 1.2rem;
+    }
+
     .orbital-nav {
         display: none;
     }
