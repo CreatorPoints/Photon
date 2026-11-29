@@ -17,8 +17,13 @@ const SHIFT_X = 60;
 let ticking = false;
 let isSnapping = false;
 
+function getTopOffset() {
+    const topbar = document.querySelector('.topbar');
+    return topbar ? topbar.offsetHeight : 70;
+}
+
 function updateSectionFocus() {
-    const topOff = 70;
+    const topOff = getTopOffset();
     const stageH = window.innerHeight - topOff;
     const trackTop = sectionsTrack.getBoundingClientRect().top;
     const totalScrollable = sectionsTrack.offsetHeight - stageH;
@@ -34,12 +39,11 @@ function updateSectionFocus() {
             panel.style.transform = `translateY(${diff > 0 ? SHIFT_X : -SHIFT_X}px)`;
             panel.classList.remove('active-panel');
         } else {
-            const translateY = diff * SHIFT_X;
-            const blur = abs * 12;
-            const opacity = 1 - abs;
-            panel.style.transform = `translateY(${translateY}px)`;
-            panel.style.filter = `blur(${blur}px)`;
-            panel.style.opacity = opacity;
+            const cleanDiff = abs < 0.02 ? 0 : diff;
+            const cleanAbs = Math.abs(cleanDiff);
+            panel.style.transform = `translateY(${cleanDiff * SHIFT_X}px)`;
+            panel.style.filter = cleanAbs === 0 ? 'none' : `blur(${cleanAbs * 12}px)`;
+            panel.style.opacity = 1 - cleanAbs;
             panel.classList.toggle('active-panel', abs < 0.5);
         }
     });
