@@ -16,6 +16,8 @@ const aboutSection = document.querySelector('.aboutus');
 const SHIFT_X = 60;
 let ticking = false;
 let isSnapping = false;
+let snapTimer = null;
+let hasSnappedThisTouch = false;
 
 function getTopOffset() {
     const topbar = document.querySelector('.topbar');
@@ -89,7 +91,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 function getSnapPositions() {
-    const topOff = 70;
+    const topOff = getTopOffset();
     const stageH = window.innerHeight - topOff;
     const totalScrollable = sectionsTrack.offsetHeight - stageH;
     const trackPageTop = sectionsTrack.getBoundingClientRect().top + window.scrollY;
@@ -103,11 +105,15 @@ function getSnapPositions() {
 function snapToStep(stepIndex) {
     const positions = getSnapPositions();
     const clamped = Math.max(0, Math.min(positions.length - 1, stepIndex));
+    const targetY = positions[clamped];
     isSnapping = true;
-    window.scrollTo({ top: positions[clamped], behavior: 'smooth' });
-    setTimeout(() => {
+    clearTimeout(snapTimer);
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    snapTimer = setTimeout(() => {
+        window.scrollTo({ top: targetY, behavior: 'auto' });
         isSnapping = false;
-    }, 650);
+        updateScrollAnimations();
+    }, 700);
 }
 
 function getCurrentNearestStep() {
@@ -132,22 +138,28 @@ window.addEventListener('wheel', (e) => {
     const currentStep = getCurrentNearestStep();
     const direction = e.deltaY > 0 ? 1 : -1;
     snapToStep(currentStep + direction);
-}, { passive: false});
+}, { passive: false });
 
 let touchStartY = 0;
 window.addEventListener('touchstart', (e) => {
     touchStartY = e.touches[0].clientY;
+    hasSnappedThisTouch = false;
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
     const deltaY = touchStartY - e.touches[0].clientY;
-    if (Math.abs(deltaY) < 25) return;
+    if (Math.abs(deltaY) < 30) return;
     e.preventDefault();
-    if (isSnapping) return;
+    if (isSnapping || hasSnappedThisTouch) return;
+    hasSnappedThisTouch = true;
     const currentStep = getCurrentNearestStep();
     const direction = deltaY > 0 ? 1 : -1;
     snapToStep(currentStep + direction);
 }, { passive: false });
+
+window.addEventListener('touchend', () => {
+    hasSnappedThisTouch = false;
+}, { passive: true });
 
 window.addEventListener('keydown', (e) => {
     if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
